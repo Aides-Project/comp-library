@@ -2,4 +2,4 @@
 
 ## 1.0.0
 
-- Add the Edit prose Skill and a synthetic preservation example.
+- Import document copies through the host, search local passages, and review a draft against selected sources.

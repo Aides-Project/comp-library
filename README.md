@@ -1,6 +1,8 @@
-# Writing
+# Library
 
-This Aides component edits a supplied paragraph. Install the validated ZIP locally, enable Edit prose in one Area and select it in a Chat. Try the synthetic paragraph in [the fixture](test/fixtures/edit.json). The Skill needs no network, script or file permission.
+Import the verified ZIP in Aides and enable Documents in Area Settings. Allow List document copies and Find passages. On the host Mac, import a folder of text, Markdown, CSV or text-layer PDF files. Enable the Library view and choose that binding. Search for a phrase to see matching passages and their locations. Select Review a specification in Chat to compare a draft with specific evidence.
+
+The host owns copies and indexes. Removing a document deletes its copy. Unbinding or uninstalling leaves the collection under Workspace data, where it can be exported or explicitly associated with another compatible binding. Original files are untouched. No service account, network operation, script or external process is required.
 
 ## Develop a component
 
@@ -15,4 +17,4 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-For this example the output is dist/writing-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/main/specifications/v1) for capabilities and package limits.
+For Library the output is dist/library-1.0.0.zip. Inspect and install the final ZIP in an isolated workspace before tagging a version. See [the public specification](https://github.com/Aides-Project/components/tree/main/specifications/v1) for capabilities and package limits.

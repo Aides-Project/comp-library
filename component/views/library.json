@@ -1,0 +1,13 @@
+{
+  "title":"Library",
+  "layout":[
+    {"type":"input","id":"query","title":"Find a phrase"},
+    {"type":"button","title":"Search","action":"find"},
+    {"type":"table","source":"copies","fields":["name","version"]}
+  ],
+  "state":{"query":""},
+  "dataSources":[{"id":"copies","operation":"list"}],
+  "actions":[{"id":"find","name":"Search","operation":"search","input":{"query":"$state.query"}}],
+  "emptyState":"Import a folder in Area Settings to search document copies.",
+  "errorState":"Check the Documents binding and reload this page."
+}

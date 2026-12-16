@@ -1,0 +1,11 @@
+{
+  "resources":[{"id":"documents","type":"documents","name":"Imported documents"}],
+  "operations":[
+    {"id":"list","name":"List document copies","input":{"type":"object","properties":{}},
+     "output":{"type":"object","properties":{"items":{"type":"array","items":{"type":"object"}}},"required":["items"]},"availability":["view"],"effects":["read"],
+     "execution":{"adapter":"storage","action":"documents"}},
+    {"id":"search","name":"Find passages","input":{"type":"object","properties":{"query":{"type":"string","minLength":1,"maxLength":200}},"required":["query"]},
+     "output":{"type":"object","properties":{"items":{"type":"array","items":{"type":"object"}}},"required":["items"]},"availability":["view"],"effects":["read"],
+     "execution":{"adapter":"storage","action":"documents"}}
+  ]
+}

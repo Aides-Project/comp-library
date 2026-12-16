@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "library",
+  "name": "Library",
   "version": "1.0.0",
   "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "description": "Search local document copies and review drafts with source references.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
-  ]
+  "connectors": [{"id":"documents","name":"Documents","entry":"connector/documents.json"}],
+  "skills": [{"id":"review-spec","name":"Review a specification","entry":"skills/review-spec/SKILL.md",
+              "description":"Check a draft against acceptance criteria. 根据规范核对设计稿和验收标准。","requires":["connector:documents"]}],
+  "views": [{"id":"library","name":"Library","entry":"views/library.json","requires":["connector:documents"]}]
 }
