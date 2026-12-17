@@ -22,3 +22,10 @@ test('Review requires the same installation and distinguishes missing evidence',
   assert.deepEqual(skill.requires,['connector:'+manifest.connectors[0].id])
   assert.match(readFileSync('component/'+skill.entry,'utf8'), /missing evidence/)
 })
+
+test('Only an explicit versioned read requests a preview',()=>{
+  assert.deepEqual(page.actions.find(a=>a.operation==='preview').input,{document:'$row.id',version:'$row.version'})
+  assert.deepEqual(page.dataSources.map(a=>a.operation),['list'])
+  assert.equal(page.layout[0].action,'find')
+  assert.ok(page.layout.some(control=>control.documents===true))
+})

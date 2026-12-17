@@ -1,13 +1,76 @@
 {
   "title":"Library",
   "layout":[
-    {"type":"input","id":"query","title":"Find a phrase"},
-    {"type":"button","title":"Search","action":"find"},
-    {"type":"table","source":"copies","fields":["name","version"]}
+    {"type":"input","id":"query","title":"Find a phrase","action":"find"},
+    {
+      "type":"result",
+      "action":"find",
+      "title":"Matches",
+      "fields":["name","location","text"],
+      "columns":{
+        "name":{"label":"Name","format":"text"},
+        "location":{"label":"Position","format":"text"},
+        "text":{"label":"Excerpt","format":"text"}
+      },
+      "documents":true,
+      "highlight":"query"
+    },
+    {
+      "type":"table",
+      "source":"copies",
+      "fields":["name","type","updated","indexed","version"],
+      "columns":{
+        "name":{"label":"Name","format":"text"},
+        "type":{"label":"Type","format":"text"},
+        "updated":{"label":"Copy updated","format":"dateTime","timeZone":"local"},
+        "indexed":{"label":"Indexed","format":"text"},
+        "version":{"label":"Version","format":"text","detail":true}
+      },
+      "documents":true,
+      "action":"preview"
+    },
+    {
+      "type":"result",
+      "action":"preview",
+      "title":"Preview",
+      "fields":["name","location","text"],
+      "columns":{
+        "name":{"label":"Name","format":"text"},
+        "location":{"label":"Position","format":"text"},
+        "text":{"label":"Excerpt","format":"text"}
+      },
+      "documents":true
+    }
   ],
   "state":{"query":""},
-  "dataSources":[{"id":"copies","operation":"list"}],
-  "actions":[{"id":"find","name":"Search","operation":"search","input":{"query":"$state.query"}}],
+  "dataSources":[{"id":"copies","operation":"list","input":{"metadata":true}}],
+  "actions":[
+    {"id":"find","name":"Search","operation":"search","input":{"query":"$state.query"}},
+    {
+      "id":"preview",
+      "name":"Preview document",
+      "operation":"preview",
+      "input":{"document":"$row.id","version":"$row.version"}
+    }
+  ],
   "emptyState":"Import a folder in Area Settings to search document copies.",
-  "errorState":"Check the Documents binding and reload this page."
+  "errorState":"Check the Documents binding and reload this page.",
+  "presentationVersion":2,
+  "translations":{
+    "Library":"资料库",
+    "Name":"文件名",
+    "Position":"位置",
+    "Excerpt":"摘录",
+    "Type":"类型",
+    "Copy updated":"副本更新时间",
+    "Indexed":"已建索引",
+    "Version":"版本",
+    "Preview document":"预览文档",
+    "Find a phrase":"搜索关键词",
+    "Search":"搜索",
+    "Matches":"搜索结果",
+    "Preview":"内容预览",
+    "Import a folder in Area Settings to search document copies.":"在领域设置中导入文件夹来搜索文档副本。",
+    "Check the Documents binding and reload this page.":"请检查文档绑定并重新加载页面。"
+  }
 }
