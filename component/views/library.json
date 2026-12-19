@@ -1,76 +1,133 @@
 {
-  "title":"Library",
-  "layout":[
-    {"type":"input","id":"query","title":"Find a phrase","action":"find"},
+  "title": "@l10n:library.title",
+  "layout": [
     {
-      "type":"result",
-      "action":"find",
-      "title":"Matches",
-      "fields":["name","location","text"],
-      "columns":{
-        "name":{"label":"Name","format":"text"},
-        "location":{"label":"Position","format":"text"},
-        "text":{"label":"Excerpt","format":"text"}
-      },
-      "documents":true,
-      "highlight":"query"
+      "type": "input",
+      "id": "query",
+      "title": "@l10n:library.find",
+      "action": "find"
     },
     {
-      "type":"table",
-      "source":"copies",
-      "fields":["name","type","updated","indexed","version"],
-      "columns":{
-        "name":{"label":"Name","format":"text"},
-        "type":{"label":"Type","format":"text"},
-        "updated":{"label":"Copy updated","format":"dateTime","timeZone":"local"},
-        "indexed":{"label":"Indexed","format":"text"},
-        "version":{"label":"Version","format":"text","detail":true}
+      "type": "result",
+      "action": "find",
+      "title": "@l10n:library.matches",
+      "fields": [
+        "name",
+        "location",
+        "text"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:library.name",
+          "format": "text"
+        },
+        "location": {
+          "label": "@l10n:library.position",
+          "format": "text"
+        },
+        "text": {
+          "label": "@l10n:library.excerpt",
+          "format": "text"
+        }
       },
-      "documents":true,
-      "action":"preview"
+      "documents": true,
+      "highlight": "query"
     },
     {
-      "type":"result",
-      "action":"preview",
-      "title":"Preview",
-      "fields":["name","location","text"],
-      "columns":{
-        "name":{"label":"Name","format":"text"},
-        "location":{"label":"Position","format":"text"},
-        "text":{"label":"Excerpt","format":"text"}
+      "type": "table",
+      "source": "copies",
+      "fields": [
+        "name",
+        "type",
+        "updated",
+        "indexed",
+        "version"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:library.name",
+          "format": "text"
+        },
+        "type": {
+          "label": "@l10n:library.type",
+          "format": "text"
+        },
+        "updated": {
+          "label": "@l10n:library.updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "indexed": {
+          "label": "@l10n:library.indexed",
+          "format": "text"
+        },
+        "version": {
+          "label": "@l10n:library.version",
+          "format": "text",
+          "detail": true
+        }
       },
-      "documents":true
-    }
-  ],
-  "state":{"query":""},
-  "dataSources":[{"id":"copies","operation":"list","input":{"metadata":true}}],
-  "actions":[
-    {"id":"find","name":"Search","operation":"search","input":{"query":"$state.query"}},
+      "documents": true,
+      "action": "preview"
+    },
     {
-      "id":"preview",
-      "name":"Preview document",
-      "operation":"preview",
-      "input":{"document":"$row.id","version":"$row.version"}
+      "type": "result",
+      "action": "preview",
+      "title": "@l10n:library.preview",
+      "fields": [
+        "name",
+        "location",
+        "text"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:library.name",
+          "format": "text"
+        },
+        "location": {
+          "label": "@l10n:library.position",
+          "format": "text"
+        },
+        "text": {
+          "label": "@l10n:library.excerpt",
+          "format": "text"
+        }
+      },
+      "documents": true
     }
   ],
-  "emptyState":"Import a folder in Area Settings to search document copies.",
-  "errorState":"Check the Documents binding and reload this page.",
-  "presentationVersion":2,
-  "translations":{
-    "Library":"资料库",
-    "Name":"文件名",
-    "Position":"位置",
-    "Excerpt":"摘录",
-    "Type":"类型",
-    "Copy updated":"副本更新时间",
-    "Indexed":"已建索引",
-    "Version":"版本",
-    "Preview document":"预览文档",
-    "Find a phrase":"搜索关键词",
-    "Search":"搜索",
-    "Matches":"搜索结果",
-    "Preview":"内容预览",
-    "Import a folder in Area Settings to search document copies.":"在领域设置中导入文件夹来搜索文档副本。",
-    "Check the Documents binding and reload this page.":"请检查文档绑定并重新加载页面。"
-  }
+  "state": {
+    "query": ""
+  },
+  "dataSources": [
+    {
+      "id": "copies",
+      "operation": "list",
+      "input": {
+        "metadata": true
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "find",
+      "name": "@l10n:library.search",
+      "operation": "search",
+      "input": {
+        "query": "$state.query"
+      }
+    },
+    {
+      "id": "preview",
+      "name": "@l10n:library.document",
+      "operation": "preview",
+      "input": {
+        "document": "$row.id",
+        "version": "$row.version"
+      }
+    }
+  ],
+  "emptyState": "@l10n:library.empty",
+  "errorState": "@l10n:library.error",
+  "presentationVersion": 3
 }
