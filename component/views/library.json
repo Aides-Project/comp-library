@@ -2,7 +2,7 @@
   "title": "@l10n:library.title",
   "layout": [
     {
-      "type": "input",
+      "type": "search",
       "id": "query",
       "title": "@l10n:library.find",
       "action": "find"
@@ -68,7 +68,20 @@
         }
       },
       "documents": true,
-      "action": "preview"
+      "action": "preview",
+      "children": [
+        {
+          "type": "input",
+          "id": "tag",
+          "title": "@l10n:library.tag",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "label",
+          "title": "@l10n:library.review"
+        }
+      ]
     },
     {
       "type": "result",
@@ -94,6 +107,60 @@
         }
       },
       "documents": true
+    },
+    {
+      "type": "text",
+      "text": "@l10n:library.help"
+    },
+    {
+      "type": "button",
+      "action": "tags",
+      "title": "@l10n:library.labels"
+    },
+    {
+      "type": "result",
+      "action": "tags",
+      "fields": [
+        "name",
+        "documentVersion",
+        "tag"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:library.name",
+          "format": "text"
+        },
+        "documentVersion": {
+          "label": "@l10n:library.documentVersion",
+          "format": "text"
+        },
+        "tag": {
+          "label": "@l10n:library.tag",
+          "format": "text"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "label",
+      "itemsKey": "records",
+      "fields": [
+        "name",
+        "tag"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:library.name"
+        },
+        "tag": {
+          "label": "@l10n:library.tag"
+        }
+      }
+    },
+    {
+      "type": "button",
+      "title": "@l10n:library.save",
+      "action": "tag"
     }
   ],
   "state": {
@@ -125,9 +192,35 @@
         "document": "$row.id",
         "version": "$row.version"
       }
+    },
+    {
+      "id": "tags",
+      "name": "@l10n:library.labels",
+      "operation": "tags",
+      "input": {}
+    },
+    {
+      "id": "tag",
+      "name": "@l10n:library.save",
+      "operation": "tag",
+      "input": {
+        "records": "$result.records",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "id": "label",
+      "name": "@l10n:library.review",
+      "operation": "label",
+      "input": {
+        "document": "$row.id",
+        "version": "$row.version",
+        "name": "$row.name",
+        "tag": "$state.tag"
+      }
     }
   ],
   "emptyState": "@l10n:library.empty",
   "errorState": "@l10n:library.error",
-  "presentationVersion": 3
+  "presentationVersion": 4
 }

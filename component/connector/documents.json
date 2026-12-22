@@ -1,36 +1,317 @@
 {
-  "resources":[{"id":"documents","type":"documents","name":"Imported documents"}],
-  "operations":[
+  "resources": [
     {
-      "id":"list",
-      "name":"List document copies",
-      "input":{"type":"object","properties":{"metadata":{"type":"boolean"}}},
-      "output":{"type":"object","properties":{"items":{"type":"array","items":{"type":"object"}}},"required":["items"]},
-      "availability":["view"],
-      "effects":["read"],
-      "execution":{"adapter":"storage","action":"documents"}
-    },
+      "id": "documents",
+      "type": "documents",
+      "name": "Imported documents"
+    }
+  ],
+  "operations": [
     {
-      "id":"search",
-      "name":"Find passages",
-      "input":{"type":"object","properties":{"query":{"type":"string","minLength":1,"maxLength":200}},"required":["query"]},
-      "output":{"type":"object","properties":{"items":{"type":"array","items":{"type":"object"}}},"required":["items"]},
-      "availability":["view"],
-      "effects":["read"],
-      "execution":{"adapter":"storage","action":"documents"}
-    },
-    {
-      "id":"preview",
-      "name":"Preview document",
-      "input":{
-        "type":"object",
-        "required":["document","version"],
-        "properties":{"document":{"type":"string","format":"uuid"},"version":{"type":"integer","minimum":0}}
+      "id": "list",
+      "name": "List document copies",
+      "input": {
+        "type": "object",
+        "properties": {
+          "metadata": {
+            "type": "boolean"
+          }
+        }
       },
-      "output":{"type":"object","properties":{"items":{"type":"array","items":{"type":"object"}}},"required":["items"]},
-      "availability":["view"],
-      "effects":["read"],
-      "execution":{"adapter":"storage","action":"documents"}
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "documents",
+        "slot": "documents"
+      }
+    },
+    {
+      "id": "search",
+      "name": "Find passages",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "documents",
+        "slot": "documents"
+      },
+      "aliases": [
+        "搜索资料",
+        "查找原文",
+        "引用段落"
+      ]
+    },
+    {
+      "id": "preview",
+      "name": "Preview document",
+      "input": {
+        "type": "object",
+        "required": [
+          "document",
+          "version"
+        ],
+        "properties": {
+          "document": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "storage",
+        "action": "documents",
+        "slot": "documents"
+      }
+    },
+    {
+      "id": "tags",
+      "name": "List labels",
+      "input": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "maxItems": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        }
+      },
+      "output": {
+        "type": "object"
+      },
+      "execution": {
+        "adapter": "storage",
+        "action": "list",
+        "slot": "tags",
+        "collection": "labels"
+      },
+      "availability": [
+        "view",
+        "script"
+      ],
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "id": "tag",
+      "name": "Save label",
+      "input": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ]
+      },
+      "output": {
+        "type": "object"
+      },
+      "execution": {
+        "adapter": "storage",
+        "action": "commit",
+        "slot": "tags",
+        "collection": "labels"
+      },
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "create",
+        "update"
+      ],
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "label",
+      "name": "Review a label",
+      "input": {
+        "type": "object",
+        "properties": {
+          "document": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "document",
+          "version",
+          "name",
+          "tag"
+        ]
+      },
+      "output": {
+        "type": "object"
+      },
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/label.js",
+        "reads": [
+          "tags"
+        ]
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "id": "tags",
+      "name": "Document labels",
+      "version": 1,
+      "collections": [
+        {
+          "id": "labels",
+          "unique": [
+            "id"
+          ],
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "documentVersion": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "id",
+              "documentVersion",
+              "name",
+              "tag"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

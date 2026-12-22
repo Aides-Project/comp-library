@@ -23,5 +23,11 @@
   "ui.filter": "Filter",
   "ui.no_results": "No results",
   "ui.no_visible_entries": "No visible entries",
-  "ui.copy": "Copy"
+  "ui.copy": "Copy",
+  "library.labels": "Load labels",
+  "library.tag": "Label",
+  "library.save": "Save label",
+  "library.help": "Labels use an optional dataset. Review each change before saving.",
+  "library.documentVersion": "Copy version",
+  "library.review": "Review label"
 }

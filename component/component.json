@@ -2,12 +2,36 @@
   "schemaVersion": 1,
   "id": "library",
   "name": "Library",
-  "version": "1.2.0",
-  "minAidesVersion": "0.7.0",
+  "version": "1.3.0",
+  "minAidesVersion": "0.8.0",
   "description": "Search local document copies and review drafts with source references.",
   "license": "MIT",
-  "connectors": [{"id":"documents","name":"Documents","entry":"connector/documents.json"}],
-  "skills": [{"id":"review-spec","name":"Review a specification","entry":"skills/review-spec/SKILL.md",
-              "description":"Check a draft against acceptance criteria. 根据规范核对设计稿和验收标准。","requires":["connector:documents"]}],
-  "views": [{"id":"library","name":"Library","entry":"views/library.json","requires":["connector:documents"]}]
+  "connectors": [
+    {
+      "id": "documents",
+      "name": "Documents",
+      "entry": "connector/documents.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "review-spec",
+      "name": "Review a specification",
+      "entry": "skills/review-spec/SKILL.md",
+      "description": "Check a draft against acceptance criteria. 根据规范核对设计稿和验收标准。",
+      "requires": [
+        "connector:documents"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "library",
+      "name": "Library",
+      "entry": "views/library.json",
+      "requires": [
+        "connector:documents"
+      ]
+    }
+  ]
 }
