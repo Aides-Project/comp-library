@@ -91,9 +91,9 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/library-1.3.0.zip dist/library-1.3.0.zip.sha256
 ~~~
 
-Check the [public specification](https://github.com/Aides-Project/components/tree/e1337eb75ffa3eab055106543100abb69d5bdae2/specifications/v1)
+Check the [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1)
 for capabilities and package limits. Test the final archive with a disposable
-debug AidesServer using the [isolated installation flow](https://github.com/Aides-Project/components/blob/e1337eb75ffa3eab055106543100abb69d5bdae2/docs/development.md#reproduce-an-isolated-installation).
+debug AidesServer using the [isolated installation flow](https://github.com/Aides-Project/components/blob/828107a216a45b46ed651277db66817246dd186d/docs/development.md#reproduce-an-isolated-installation).
 
 Keep complete English messages in `component/locales/en.json`. Use canonical
 filenames such as `fr.json` for translations. Missing messages fall back to
