@@ -1,0 +1,56 @@
+[
+  {
+    "connector":"documents", "operation":"search", "caller":"agent",
+    "input":{"query":"交付"},
+    "output":{"revision":9, "partial":false, "items":[
+      {"id":"11111111-2222-3333-4444-555555555555", "version":1, "name":"Test notes.md", "location":"line 6", "text":"交付日期定在周五。"},
+      {"id":"11111111-2222-3333-4444-555555555555", "version":1, "name":"Test notes.md", "location":"line 12", "text":"交付后保留一份副本。"}
+    ]},
+    "expect":"accept"
+  },
+  {
+    "connector":"documents", "operation":"search", "caller":"agent",
+    "input":{"query":"warranty"}, "output":{"revision":9, "partial":false, "items":[]},
+    "expect":"accept"
+  },
+  {
+    "connector":"documents", "operation":"search", "caller":"view",
+    "input":{"query":"delivery"},
+    "output":{"partial":true, "items":[
+      {"id":"11111111-2222-3333-4444-555555555555", "version":2, "name":"Test notes.md", "location":"line 7", "text":"Review the delivery date."}
+    ]},
+    "expect":"accept"
+  },
+  {
+    "connector":"documents", "operation":"search", "caller":"agent",
+    "input":{"query":"delivery"},
+    "output":{"partial":false, "items":[
+      {"id":"11111111-2222-3333-4444-555555555555", "version":2, "name":"Test notes.md", "location":"line 7", "text":"Review the delivery date.", "path":"example.md"}
+    ]},
+    "expect":"deny"
+  },
+  {
+    "connector":"documents", "operation":"search", "caller":"agent",
+    "input":{"query":"delivery"},
+    "output":{"partial":false, "items":[
+      {"id":"11111111-2222-3333-4444-555555555555", "name":"Test notes.md", "location":"line 7", "text":"Review the delivery date."}
+    ]},
+    "expect":"deny"
+  },
+  {
+    "connector":"documents", "operation":"search", "caller":"agent",
+    "input":{"query":"delivery","reference":true}, "expect":"deny"
+  },
+  {
+    "connector":"documents", "operation":"search", "caller":"widget",
+    "input":{"query":"delivery"}, "expect":"deny"
+  },
+  {
+    "connector":"documents", "operation":"preview", "caller":"agent",
+    "input":{"document":"11111111-2222-3333-4444-555555555555","version":1}, "expect":"deny"
+  },
+  {
+    "connector":"documents", "operation":"tag", "caller":"agent",
+    "input":{"revision":9, "records":[]}, "expect":"deny"
+  }
+]

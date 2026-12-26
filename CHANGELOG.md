@@ -6,6 +6,17 @@ are available.
 
 ## Unreleased
 
+## 1.4.0
+
+### Added
+
+- Review authorized search matches in Chat. Each result shows the filename, location and excerpt. Select a passage separately in Library before citing it.
+- 聊天中可查看获准搜索命中的文件名、位置和摘录。引用仍须在资料库中单独选择，替换副本后需要重新选择。
+
+### Upgrade
+
+- Requires Aides 0.8.3 with Chat summaries. Existing copies, labels and grants keep their current scope.
+
 ## 1.3.0
 
 ### Added

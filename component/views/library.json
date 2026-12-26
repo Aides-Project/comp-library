@@ -222,5 +222,18 @@
   ],
   "emptyState": "@l10n:library.empty",
   "errorState": "@l10n:library.error",
-  "presentationVersion": 4
+  "presentationVersion": 4,
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "documents",
+      "operation": "search",
+      "layout": "list",
+      "fields": [
+        "items.name",
+        "items.location",
+        "items.text"
+      ]
+    }
+  ]
 }

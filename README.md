@@ -9,6 +9,8 @@ indexes copies and leaves the original files untouched.
 ## Features
 
 - Search for a phrase and see matching excerpts with filenames and locations.
+  An authorized Chat search can show these same fields in a read-only list.
+  Opening the list does not run another search or attach a reference.
 - Check a copy's type, update time, indexing status and version. Preview a
   limited excerpt before citing it.
 - Use **Review a specification** to compare a draft with selected sources.
@@ -37,6 +39,15 @@ specification. Expand a match and select it as a Chat reference. Enable
 “Does my draft promise delivery on time? Cite the relevant clause and flag
 any missing evidence.” Include your draft in the message.
 
+**Review a Chat match.** Open Library from the result if the same Documents
+binding is available. Select the passage separately before citing it. For a
+replaced copy, search and select the current version again. A filename alone
+cannot identify a version. A partial result shows only some of the evidence.
+
+**核对聊天中的搜索结果。** 获准搜索后，聊天会列出文件名、位置和摘录。
+要引用原文，请在资料库中单独选择段落。副本被替换后，需重新查找并选择当前版本。
+权限失效时，请先检查文档绑定。部分结果无法代表整个集合。
+
 **Label a copy.** Create a **Document labels** dataset and select it alongside
 the collection in the Documents binding. With label permissions enabled, expand
 a copy, enter “Needs review” and choose **Review label**. Check the proposed
@@ -49,10 +60,11 @@ check the saved version.
 
 ## Requirements
 
-These steps describe Library 1.3.0. Use Aides 0.8.0 or later on the host and
-a paired client that supports native presentation 4. The compatibility catalog
-also lists Library 1.0.0 for Aides 0.5.0 with basic listing, search and draft
-review. Use the version offered by your host.
+Library 1.4.0 requires Aides 0.8.3 or later with native presentation 4 and
+Chat summaries (`chatSummary:1`). Use a compatible paired client to view
+matches in Chat. Library 1.3.0 supports Aides 0.8.0 without Chat summaries.
+The compatibility catalog also lists Library 1.0.0 for Aides 0.5.0 with basic
+listing, search and draft review. Use the version offered by your host.
 
 Local search needs no service account or network operation. Chat review
 requires a configured model. Library has no widget or background rule.
@@ -78,6 +90,10 @@ requires a configured model. Library has no widget or background rule.
 Clone this repository and use Node.js 24.12 or later. Read the
 [development checklist](AGENTS.md). Keep runtime files under `component/`
 and development files outside it. Run these commands from the repository root.
+The 1.4.0 development package needs the shared tools with Chat summary
+support. Until the workflow pin includes that support, use a reviewed
+checkout of those tools in `.aides-tools`, skip the first two commands and
+keep the package unpublished.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
@@ -86,9 +102,10 @@ node .aides-tools/cli/index.mts inspect
 node .aides-tools/cli/index.mts locales component
 node .aides-tools/cli/index.mts validate
 node .aides-tools/cli/index.mts test
+node .aides-tools/cli/index.mts test component test/fixtures/contracts-chat.json
 node --test test/*.test.mjs
 node .aides-tools/cli/index.mts package
-node .aides-tools/cli/index.mts verify dist/library-1.3.0.zip dist/library-1.3.0.zip.sha256
+node .aides-tools/cli/index.mts verify dist/library-1.4.0.zip dist/library-1.4.0.zip.sha256
 ~~~
 
 Check the [public specification](https://github.com/Aides-Project/components/tree/828107a216a45b46ed651277db66817246dd186d/specifications/v1)

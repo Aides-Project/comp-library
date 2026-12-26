@@ -18,7 +18,7 @@
   "library.preview": "内容预览",
   "library.search": "搜索",
   "library.document": "预览文档",
-  "library.empty": "在领域设置中导入文件夹来搜索文档副本。",
+  "library.empty": "所选集合中没有匹配的内容。请检查关键词和索引状态。",
   "library.error": "请检查文档绑定并重新加载页面。",
   "ui.filter": "筛选",
   "ui.no_results": "无结果",
